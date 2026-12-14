@@ -229,6 +229,7 @@ def placeOrder(user_id):
                 cur.execute("UPDATE cart SET Final_Amount = %s WHERE Cart_ID = %s",(total_val,cart_id))
                 my_sql.connection.commit()
                 cur.close()
+        productos_guardados = set()
         for item in customer_cart_list:
             product_name = item['Name']
             cur = my_sql.connection.cursor()
@@ -236,10 +237,14 @@ def placeOrder(user_id):
             if prod_list>0:
                 prod_all = cur.fetchall()
                 id = -1
-            for tup in prod_all:
-                if(tup[1]==product_name):
-                    id = tup[0]
-                    break
+                for tup in prod_all:
+                    if(tup[1]==product_name):
+                        id = tup[0]
+                        break
+            if id in productos_guardados:
+                cur.close()
+                continue
+            productos_guardados.add(id)
             cur.execute("INSERT INTO associated_with(Customer_ID,Cart_ID,Product_ID) VALUES(%s, %s, %s)",(user_id,cart_id,id))
             my_sql.connection.commit()
             cur.close()

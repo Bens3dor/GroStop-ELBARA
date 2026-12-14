@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: grostop_docker
+      MYSQL_DATABASE: online_store
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./Dump.sql:/docker-entrypoint-initdb.d/Dump.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./docker/database.yaml:/app/database.yaml:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
