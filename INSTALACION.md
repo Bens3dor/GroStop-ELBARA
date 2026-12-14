@@ -30,3 +30,31 @@
 ## Pendiente por entender
 - `styles.css` devuelve 404 al cargar la página.
 - Las contraseñas están guardadas en texto plano.
+
+## Arranque con Docker (un solo comando)
+
+Alternativa a la instalación manual: levanta la aplicación y la base de datos en contenedores.
+
+**Requisitos:** Docker Desktop abierto (con el motor en marcha) y el puerto 5000 libre.
+
+1. Desde la carpeta del proyecto (donde está `docker-compose.yml`):
+
+   ```
+   docker compose up --build
+   ```
+
+   La primera vez tarda varios minutos (descarga imágenes e instala las librerías).
+
+2. Abre http://127.0.0.1:5000 en el navegador.
+   Usuario de prueba (Cliente): `sahilgoyal@gmail.com` / `sahil@2002`.
+
+3. Para detener, presiona Ctrl+C y ejecuta:
+
+   ```
+   docker compose down
+   ```
+
+**Notas**
+- La base `online_store` se carga desde `Dump.sql` solo la primera vez. Para reiniciarla desde cero: `docker compose down -v`.
+- La configuración de la base dentro de Docker está en `docker/database.yaml`. La contraseña `grostop_docker` es solo de demostración.
+- Si usas la instalación manual con MySQL en Windows, detén el servidor de Flask antes de usar Docker (ambos usan el puerto 5000).
